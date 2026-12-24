@@ -255,7 +255,7 @@ func (s *Service) awaitShutdown(errChan chan error, doneChan chan struct{}) erro
 	case <-time.After(s.opts.ShutdownTimeout):
 		s.opts.Logger.Infof("service [%s] was stopped by timeout", s.Name())
 	case <-doneChan:
-	case <-errChan:
+	case <-errChan: //nolint:errcheck // After cancellation only completion matters.
 	}
 	return nil
 }

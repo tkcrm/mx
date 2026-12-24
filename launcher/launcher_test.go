@@ -452,7 +452,9 @@ func TestService_RestartAlways(t *testing.T) {
 
 		cancel()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 	})
 }
 
@@ -524,7 +526,9 @@ func TestService_RestartBackoff_ExponentialDelay(t *testing.T) {
 
 		cancel()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 
 		if len(timestamps) != 4 {
 			t.Fatalf("got %d attempts; want 4", len(timestamps))
@@ -731,7 +735,9 @@ func TestLauncher_AddHooksAfterCreation(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 
 		want := []string{"before", "after-start", "before-stop", "after-stop"}
 		if len(called) != len(want) {
@@ -804,7 +810,9 @@ func TestLauncher_StopSequence_Fifo(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 
 		mu.Lock()
 		defer mu.Unlock()
@@ -846,7 +854,9 @@ func TestLauncher_StopSequence_Lifo(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 
 		mu.Lock()
 		defer mu.Unlock()
@@ -884,7 +894,9 @@ func TestLauncher_StopSequence_None_Parallel(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 
 		if stopCount.Load() != 3 {
 			t.Fatalf("stopped %d services; want 3", stopCount.Load())
@@ -957,7 +969,9 @@ func TestLauncher_StartupPriority_GroupOrder(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 
 		mu.Lock()
 		defer mu.Unlock()
@@ -1033,7 +1047,9 @@ func TestLauncher_StartupPriority_SameGroup_Concurrent(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 	})
 }
 
@@ -1115,7 +1131,9 @@ func TestLauncher_StartupPriority_AllDefault_Concurrent(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 	})
 }
 
@@ -1157,7 +1175,9 @@ func TestLauncher_StartupPriority_MultipleGroups(t *testing.T) {
 
 		ln.Stop()
 		synctest.Wait()
-		<-errCh
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
 	})
 }
 
