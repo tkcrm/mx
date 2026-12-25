@@ -54,6 +54,7 @@ release:
     ```sh
     go get github.com/tkcrm/mx@{{ .Tag }}
     ```
+    [Module versions and upgrade notes](https://github.com/tkcrm/mx/blob/{{ .Tag }}/CHANGELOG.md)
   footer: |
 
     **Full changelog**: https://github.com/tkcrm/mx/compare/{{ .PreviousTag }}...{{ .Tag }}

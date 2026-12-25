@@ -4,13 +4,14 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,6 +35,10 @@ jobs:
         with:
           go-version-file: ${{ matrix.module }}/go.mod
           cache-dependency-path: ${{ matrix.module }}/go.sum
+
+      - name: Verify release module paths
+        if: matrix.module == '.'
+        run: make release-tags
 
       - name: verify go.mod is tidy
         working-directory: ${{ matrix.module }}
