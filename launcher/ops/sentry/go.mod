@@ -1,4 +1,4 @@
-module github.com/tkcrm/mx/ops/sentry
+module github.com/tkcrm/mx/launcher/ops/sentry
 
 go 1.26.0
 

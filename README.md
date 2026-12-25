@@ -26,6 +26,30 @@ A Go microservices framework with runtime launcher and services runner
 - [x] ConnectRPC transport
 - [x] ConnectRPC client
 
+## Go modules
+
+The root module and the five optional modules use the same release version
+starting with v0.6.2. Install only the modules you use. For example, to use the
+gRPC transport with the matching core, run the following after release.
+
+```sh
+go get github.com/tkcrm/mx@v0.6.2 github.com/tkcrm/mx/transport/grpc_transport@v0.6.2
+```
+
+The optional module paths relative to `github.com/tkcrm/mx` are
+`clients/connectrpc_client`, `clients/grpc_client`, `launcher/ops/sentry`,
+`transport/connectrpc_transport` and `transport/grpc_transport`.
+See the [changelog](CHANGELOG.md) for the Sentry import change.
+
+### Releasing
+
+Add a version heading to `CHANGELOG.md` and preview the tags with
+`make release-check`. After merging, run `make release TAG=v0.6.2` from
+the updated master branch with the GitHub CLI authenticated, or run the
+release workflow on master with the same version. The workflow runs CI,
+pushes all six tags atomically and publishes one GitHub release.
+If publication fails, rerun the original job on the same commit.
+
 ## AI Agent Skills
 
 This repository includes [AI agent skills](https://github.com/sxwebdev/skills) with documentation and usage examples for all packages. Install them with the [skills](https://github.com/sxwebdev/skills) CLI:
